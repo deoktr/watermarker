@@ -46,6 +46,39 @@ Then check the install:
 watermarker --version
 ```
 
+### Container image
+
+A statically linked build of the binary is also published to the GitHub
+Container Registry as a tiny image:
+
+```bash
+docker pull ghcr.io/deoktr/watermarker:latest
+```
+
+The container's entrypoint is `watermarker`, so pass CLI arguments directly.
+Mount the directory containing your images and run as your host user so the
+watermarked files are writable and owned by you:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" \
+    -v "$PWD:/work" -w /work \
+    ghcr.io/deoktr/watermarker:latest passport.jpg
+
+# Custom watermark options and verify work the same as with the binary
+docker run --rm --user "$(id -u):$(id -g)" \
+    -v "$PWD:/work" -w /work \
+    ghcr.io/deoktr/watermarker:latest \
+    --single -t "CONFIDENTIAL - {id}" --id case42-alice passport.jpg
+
+docker run --rm --user "$(id -u):$(id -g)" \
+    -v "$PWD:/work" -w /work \
+    ghcr.io/deoktr/watermarker:latest verify passport.wm.jpg
+```
+
+Pin a release version with `:1.0.0` instead of `:latest` for reproducible runs.
+Container images are built in CI from [`Containerfile`](./Containerfile) and
+pushed on each release tag.
+
 ## Quick start
 
 ```sh
@@ -157,6 +190,14 @@ The script runs `cargo rustc --release -- -C target-feature=+crt-static` and
 verifies that the result has no `NEEDED` entries. A static binary has no
 interpreter and runs on any x86_64 Linux kernel, regardless of the
 distribution's libc.
+
+A multi-stage [`Containerfile`](./Containerfile) builds the static binary and
+copies only it into a `scratch` image:
+
+```sh
+docker build -f Containerfile -t watermarker .
+docker run --rm watermarker --version
+```
 
 ## How well does this protect a file?
 

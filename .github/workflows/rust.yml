@@ -21,3 +21,20 @@ jobs:
         run: cargo build --verbose
       - name: Run tests
         run: cargo test --verbose
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build container image
+        run: docker build --pull -f Containerfile -t watermarker:ci .
+
+      - name: Smoke test container image
+        run: |
+          docker run --rm watermarker:ci --version
+          tmp="$(mktemp -d)"
+          cp testdata/passport.jpg "$tmp/"
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$tmp:/work" -w /work watermarker:ci passport.jpg
+          test -f "$tmp/passport.wm.jpg"

@@ -22,7 +22,7 @@ use payload::Payload;
 #[command(
     name = "watermarker",
     version,
-    about = "Add visible + invisible watermarks to PNG/JPEG images (single static binary)",
+    about = "Add visible and invisible watermarks to PNG/JPEG images",
     after_help = "Examples:\n  watermarker photo.jpg\n  watermarker -t 'CONFIDENTIAL' --opacity 35 --single passport.jpg\n  watermarker --hidden 'case 42' -o out/ *.jpg *.png\n  watermarker verify out/*.wm.jpg"
 )]
 struct Cli {

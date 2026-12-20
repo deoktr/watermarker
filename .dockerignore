@@ -1,0 +1,12 @@
+target/
+dist/
+.git/
+.github/
+.opencode/
+.specify/
+testdata/
+examples/
+*.md
+LICENSE
+build.sh
+.dockerignore
