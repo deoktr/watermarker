@@ -2,7 +2,7 @@
 name = "watermarker"
 version = "1.0.0"
 edition = "2021"
-description = "Visible + invisible watermarking for PNG/JPEG, single static Linux binary"
+description = "Visible and invisible watermarking for PNG/JPEG"
 license = "MIT"
 
 [dependencies]

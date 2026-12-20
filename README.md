@@ -16,6 +16,11 @@ watermarker verify [OPTIONS] <FILE|DIR>...
 
 `add` is the default, so `watermarker photo.jpg` works.
 
+Examples:
+
+![source](./examples/passport.png)
+![watermarked](./examples/passport.wm.png)
+
 ## Install
 
 Pre-built binaries are published with each GitHub release.
